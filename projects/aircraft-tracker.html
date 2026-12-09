@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aircraft-Tracking Pointer | Kirollos Estawro</title>
+<meta name="description" content="A desk device that physically points at nearby aircraft using live ADS-B data, with an LCD showing each flight.">
+<meta name="author" content="Kirollos Estawro">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://kiroestawro.github.io/projects/aircraft-tracker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kirollos Estawro">
+<meta property="og:title" content="Aircraft-Tracking Pointer | Kirollos Estawro">
+<meta property="og:description" content="A desk device that physically points at nearby aircraft using live ADS-B data, with an LCD showing each flight.">
+<meta property="og:url" content="https://kiroestawro.github.io/projects/aircraft-tracker.html">
+<meta property="og:image" content="https://kiroestawro.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2313202e'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow,Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%23ff8a57'%3EKE%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="../"><b aria-hidden="true">KE</b>Kirollos Estawro</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu"><li><a href="../projects/" aria-current="page">Projects</a></li><li><a href="../business.html">Business</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a class="res" href="../resume.html">Résumé</a></li></ul>
+</nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Aircraft-Tracking Pointer</span></nav>
+  <p class="kicker">Summer 2026 – Present · Personal project</p>
+  <h1>Aircraft-Tracking Pointer</h1>
+  <p class="lead">A desk device that physically points at nearby aircraft using live ADS-B data, with an LCD showing each flight.</p>
+</div>
+<div class="proj">
+  <div class="prose">
+<h3>The idea</h3>
+<p>Planes fly overhead all day. I wanted a desk device that physically turns to point at each one and tells me what it is. A Raspberry Pi Zero 2 W version goes further and alerts me whenever a plane comes within 5 km, then displays its specs.</p>
+<h3>How it works</h3>
+<div class="pipe"><div><b>Fetch</b>Python pulls live ADS-B positions from the OpenSky Network API</div><div><b>Compute</b>Work out where the aircraft is relative to the desk</div><div><b>Send</b>Pointing commands go to an Arduino Uno over USB serial</div><div><b>Point</b>A servo aims the pointer and the LCD shows the flight</div></div>
+<p>Try the idea below. The data is made up, but the pointer moves the same way the real device does.</p>
+<div class="demo"><h4>Try the pointer (demo data)</h4>
+<div class="radar"><svg viewBox="0 0 400 400" role="img" aria-label="Radar animation: a pointer aims at demo aircraft">
+<g fill="none" style="stroke:var(--line)" stroke-width="2"><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="60"/><path d="M200 20V380M20 200H380"/></g>
+<g id="blips"></g>
+<g id="arm" style="transform-origin:200px 200px;transform-box:view-box"><path d="M200 200V30" style="stroke:var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="30" r="8" style="fill:var(--ink)"/></g>
+<circle cx="200" cy="200" r="10" style="fill:var(--ink)"/></svg>
+<p class="ro" id="ro" aria-live="polite"></p></div></div>
+<h3>Debugging the display</h3>
+<p>The 16x2 I2C LCD did not work the first time. I traced the failures one cause at a time: the wiring, the backlight, and the display library. Working through hardware and software in order, instead of guessing, is how I approach every fault.</p>
+<h3>Version 2: Raspberry Pi Zero 2 W</h3>
+<ul>
+<li>Set up Linux and Python on the Pi so it runs on its own without a laptop.</li>
+<li>Alerts whenever a plane flies within 5 km and displays its specs.</li>
+<li>Designed and 3D-printed the enclosure on my own printers.</li>
+</ul></div>
+  <aside class="spec" aria-label="Project summary"><div class="sh">Spec sheet</div><dl><div><dt>Role</dt><dd>Sole designer and builder</dd></div><div><dt>Timeline</dt><dd>Summer 2026 – Present</dd></div><div><dt>Hardware</dt><dd>Arduino Uno, servo, 16x2 I2C LCD; v2 on Raspberry Pi Zero 2 W</dd></div><div><dt>Data</dt><dd>Live ADS-B from the OpenSky Network API</dd></div><div><dt>Status</dt><dd>v1 working, v2 in progress</dd></div><div><dt>Tools</dt><dd>Python, Arduino, Raspberry Pi, I2C, 3D printing</dd></div></dl></aside>
+</div>
+<nav class="pnav" aria-label="More projects"><a href="nasa-space-apps.html"><span>← Previous project</span><b>NASA Space Apps Vancouver</b></a><a class="nx" href="masterpi-robot.html"><span>Next project →</span><b>Vision Pick-and-Place Robot</b></a></nav>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <p style="margin:0">© 2026 Kirollos Estawro · Mechatronic Systems Engineering, SFU · Coquitlam, BC</p>
+  <ul><li><a href="mailto:kiroestawro@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/kirollosestawro/">LinkedIn</a></li><li><a href="../Kirollos_Estawro_Resume.pdf">Résumé (PDF)</a></li></ul>
+</div></footer>
+<dialog class="lb" id="lb" aria-label="Enlarged photo"><button class="lb-close" type="button">Close</button><img alt=""><p></p></dialog>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
